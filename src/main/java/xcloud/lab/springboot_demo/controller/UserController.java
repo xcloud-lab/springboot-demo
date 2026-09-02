@@ -7,11 +7,18 @@ import org.springframework.web.bind.annotation.RestController;
 import xcloud.lab.springboot_demo.model.vo.UserVo;
 import xcloud.lab.springboot_demo.service.UserService;
 
+import java.util.List;
+
 @RestController
 public class UserController {
 
     @Resource
     private UserService service;
+
+    @GetMapping({"/", "/user"})
+    public List<UserVo> list() {
+        return service.list().stream().map(UserVo::fromEntity).toList();
+    }
 
     @GetMapping("/user/{id}")
     public UserVo byId(@PathVariable Integer id) {
