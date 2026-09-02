@@ -3,7 +3,7 @@ spring:
     name: springboot-demo
   datasource:
     driver-class-name: org.sqlite.JDBC
-    url: jdbc:sqlite:src/main/resources/application.sqlite
+    url: jdbc:sqlite:${DB_PATH}
   sql:
     init:
       mode: always
